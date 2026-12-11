@@ -62,3 +62,11 @@ test_that("the alpine ash set carries its site values and proxies", {
   expect_match(set$meta$tradeoff_coefficients$B_Hv1$source, "^DERIVED PROXY")
   expect_match(set$meta$pars$hmat$source, "^DERIVED")
 })
+
+test_that("every packaged set takes the height-leaf area allometry of Falster-2018", {
+  for (name in list_sets()) {
+    pars <- parameter_set(name, drivers = FALSE)$p$strategies[[1]]$pars
+    expect_equal(pars$a_l1, 2.17, label = paste(name, "a_l1"))
+    expect_equal(pars$a_l2, 0.5, label = paste(name, "a_l2"))
+  }
+})

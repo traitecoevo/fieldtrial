@@ -68,5 +68,6 @@ test_that("every packaged set takes the height-leaf area allometry of Falster-20
     pars <- parameter_set(name, drivers = FALSE)$p$strategies[[1]]$pars
     expect_equal(pars$a_l1, 2.17, label = paste(name, "a_l1"))
     expect_equal(pars$a_l2, 0.5, label = paste(name, "a_l2"))
+    expect_equal(pars$L_tip, 0.002, label = paste(name, "L_tip"))
   }
 })

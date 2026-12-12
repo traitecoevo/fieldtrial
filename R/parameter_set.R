@@ -158,7 +158,9 @@ check_set <- function(set, allow_version_drift = FALSE) {
 }
 
 #' @rdname parameter_set
-#' @param ... Passed to `plant::run()`.
+#' @param ... Passed to `plant::run()`, such as `record` or `threads`: the
+#'   number of threads that rate the cohorts, which gives the result of one
+#'   (`options(plant.threads = )` sets it for every run).
 #' @export
 run_set <- function(set, ...) {
   set <- parameter_set(set)

@@ -36,7 +36,9 @@ drivers come from a gridded source.}
 \item{allow_version_drift}{Accept a set built against another plant model
 version.}
 
-\item{...}{Passed to \code{plant::run()}.}
+\item{...}{Passed to \code{plant::run()}, such as \code{record} or \code{threads}: the
+number of threads that rate the cohorts, which gives the result of one
+(\code{options(plant.threads = )} sets it for every run).}
 }
 \value{
 \code{parameter_set()}: a list of class \code{fieldtrial_set} with \code{p}, \code{env},

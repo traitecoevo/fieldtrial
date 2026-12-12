@@ -38,11 +38,11 @@ test_that("mulga_delta shares mulga_alice_springs's species and differs in site"
   for (x in c(delta$meta$site$latitude, delta$meta$site$longitude)) {
     expect_equal(x, round(x, 1))
   }
-  ## No Alice Springs soil carried over: plant's default column.
-  default <- plant::Environment("TF24")
-  expect_identical(delta$env$get_soil_layer_widths(), default$get_soil_layer_widths())
-  expect_identical(delta$env$get_soil_water_state(), default$get_soil_water_state())
-  expect_null(delta$meta$environment)
+  ## Alice Springs' soil column, carried over in the absence of Delta data.
+  expect_identical(delta$env$get_soil_layer_widths(), alice$env$get_soil_layer_widths())
+  expect_identical(delta$env$get_soil_water_state(), alice$env$get_soil_water_state())
+  value <- function(soil) lapply(soil, `[[`, "value")
+  expect_identical(value(delta$meta$environment$soil), value(alice$meta$environment$soil))
 })
 
 test_that("the alpine ash set carries its site values and proxies", {
@@ -61,6 +61,26 @@ test_that("the alpine ash set carries its site values and proxies", {
   expect_identical(set$env$get_soil_layer_widths(), soil_widths_graded(2.0, 5, 0.02))
   expect_match(set$meta$tradeoff_coefficients$B_Hv1$source, "^DERIVED PROXY")
   expect_match(set$meta$pars$hmat$source, "^DERIVED")
+})
+
+test_that("every packaged set names its root profile", {
+  ## Jackson et al. 1997's profiles: trees at plant's 1.5 m rooting depth,
+  ## desert at the mulga sets' 1.0 m column.
+  expected <- list(alpine_ash_tumbarumba = c(eta = 1, depth = 1.5),
+                   mulga_alice_springs = c(eta = 0.86, depth = 1.0),
+                   mulga_delta = c(eta = 0.86, depth = 1.0))
+  expect_setequal(list_sets(), names(expected))
+  for (name in names(expected)) {
+    set <- parameter_set(name, drivers = FALSE)
+    pars <- set$p$strategies[[1]]$pars
+    expect_equal(pars$root_depth_shape_eta, expected[[name]][["eta"]], label = paste(name, "eta"))
+    expect_equal(pars$rooting_depth_max, expected[[name]][["depth"]], label = paste(name, "rooting_depth_max"))
+    expect_match(set$meta$pars$root_depth_shape_eta$source, "Jackson-1997")
+  }
+  delta <- parameter_set("mulga_delta", drivers = FALSE)
+  for (key in c("depth", "soil_moist_sat")) {
+    expect_match(delta$meta$environment$soil[[key]]$source, "^CARRIED OVER", label = key)
+  }
 })
 
 test_that("every packaged set takes the height-leaf area allometry of Falster-2018", {

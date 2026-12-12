@@ -2,7 +2,7 @@ schema: 1
 name: alpine_ash_tumbarumba
 description: "Alpine ash (Eucalyptus delegatensis) at the Tumbarumba flux site, AU-Tum, Bago State Forest, NSW. Values measured at the site first; AusTraits means for E. delegatensis where the site has none. Stem and root P50 are a derived proxy (E. regnans stem, scaled by the two species' leaf P50s); hmat is derived from the set's own growth to 20 years."
 model: TF24
-plant_scientific_version: "TF24@v17"
+plant_scientific_version: "TF24@v18"
 site: {name: "Tumbarumba (AU-Tum)", latitude: -35.6557, longitude: 148.1521, elevation: 1200}
 traits:
   lma: {value: 0.206186, source: "Medlyn-2007 (doi:10.1093/treephys/27.12.1687), Methods: crown-average specific leaf area 4.85 m2 kg-1 of E. delegatensis at AU-Tum, so LMA = 1/4.85 kg m-2"}

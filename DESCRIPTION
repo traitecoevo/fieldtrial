@@ -28,7 +28,7 @@ Suggests:
     terra,
     ncdf4
 Remotes:
-    traitecoevo/plant@a4910a864d5116d50f53d1ec3296a41baec0ef3d
+    traitecoevo/plant@efc4b49ad460806ac869f6093121ce7e25f88f1b
 VignetteBuilder: knitr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

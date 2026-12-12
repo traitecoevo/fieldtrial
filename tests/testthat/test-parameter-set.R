@@ -33,8 +33,13 @@ test_that("a set builds all four of run()'s inputs from its file", {
 
 test_that("a set runs", {
   skip_on_cran()
-  out <- run_set(parameter_set(test_set()))
+  set <- parameter_set(test_set())
+  out <- run_set(set, threads = 1)
   expect_true(all(is.finite(out$offspring_production)))
+  ## threads reaches plant::run(), and gives the result of one thread.
+  expect_error(run_set(set, threads = 0), "threads")
+  expect_identical(run_set(set, threads = 2)$offspring_production,
+                   out$offspring_production)
 })
 
 test_that("a set built against another plant model version is refused", {

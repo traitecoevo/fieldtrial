@@ -34,7 +34,7 @@ test_that("a set builds all four of run()'s inputs from its file", {
 test_that("a set runs", {
   skip_on_cran()
   set <- parameter_set(test_set())
-  out <- run_set(set)
+  out <- run_set(set, threads = 1)
   expect_true(all(is.finite(out$offspring_production)))
   ## threads reaches plant::run(), and gives the result of one thread.
   expect_error(run_set(set, threads = 0), "threads")

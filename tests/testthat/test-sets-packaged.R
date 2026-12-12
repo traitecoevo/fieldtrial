@@ -38,11 +38,11 @@ test_that("mulga_delta shares mulga_alice_springs's species and differs in site"
   for (x in c(delta$meta$site$latitude, delta$meta$site$longitude)) {
     expect_equal(x, round(x, 1))
   }
-  ## No Alice Springs soil carried over: plant's default column.
-  default <- plant::Environment("TF24")
-  expect_identical(delta$env$get_soil_layer_widths(), default$get_soil_layer_widths())
-  expect_identical(delta$env$get_soil_water_state(), default$get_soil_water_state())
-  expect_null(delta$meta$environment)
+  ## Alice Springs' soil column, carried over in the absence of Delta data.
+  expect_identical(delta$env$get_soil_layer_widths(), alice$env$get_soil_layer_widths())
+  expect_identical(delta$env$get_soil_water_state(), alice$env$get_soil_water_state())
+  value <- function(soil) lapply(soil, `[[`, "value")
+  expect_identical(value(delta$meta$environment$soil), value(alice$meta$environment$soil))
 })
 
 test_that("the alpine ash set carries its site values and proxies", {

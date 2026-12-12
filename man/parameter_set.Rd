@@ -36,7 +36,9 @@ drivers come from a gridded source.}
 \item{allow_version_drift}{Accept a set built against another plant model
 version.}
 
-\item{...}{Passed to \code{plant::run()}.}
+\item{...}{Passed to \code{plant::run()}, such as \code{record} or \code{threads}: the
+number of threads that rate the cohorts, which gives the result of one
+(\code{options(plant.threads = )} sets it for every run).}
 }
 \value{
 \code{parameter_set()}: a list of class \code{fieldtrial_set} with \code{p}, \code{env},
@@ -61,7 +63,7 @@ runs them. Nothing a set names is dropped: a key that reaches none of these
 inputs is refused.
 
 A set records the plant model version it was built against
-(\code{plant_scientific_version}, e.g. \code{"TF24@v17"}). \code{check_set()} compares it
+(\code{plant_scientific_version}, e.g. \code{"TF24@v18"}). \code{check_set()} compares it
 with the installed plant and refuses a mismatch, since the same numbers can
 mean a different plant after a scientific change.
 }

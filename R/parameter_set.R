@@ -20,7 +20,7 @@ soil_keys <- c("depth", "n_layers", "top", "theta", "soil_moist_sat", "K_sat",
 ## Run settings a set may give: fields of plant's Parameters that
 ## add_strategies() leaves alone (it rewrites the strategies and their node
 ## schedules), plus the strategy's birth rate.
-run_keys <- c("max_patch_lifetime", "patch_area", "n_patches", "fitness_weighting",
+run_keys <- c("max_patch_lifetime", "n_patches", "fitness_weighting",
               "fitness_window_start", "fitness_window_end", "birth_rate")
 
 driver_keys <- c("source", "file", "res", "repeat", "set", "rainfall", "leaf_temp")
@@ -41,7 +41,7 @@ driver_keys <- c("source", "file", "res", "repeat", "set", "rainfall", "leaf_tem
 #' inputs is refused.
 #'
 #' A set records the plant model version it was built against
-#' (`plant_scientific_version`, e.g. `"TF24@v17"`). `check_set()` compares it
+#' (`plant_scientific_version`, e.g. `"TF24@v18"`). `check_set()` compares it
 #' with the installed plant and refuses a mismatch, since the same numbers can
 #' mean a different plant after a scientific change.
 #'
@@ -158,7 +158,9 @@ check_set <- function(set, allow_version_drift = FALSE) {
 }
 
 #' @rdname parameter_set
-#' @param ... Passed to `plant::run()`.
+#' @param ... Passed to `plant::run()`, such as `record` or `threads`: the
+#'   number of threads that rate the cohorts, which gives the result of one
+#'   (`options(plant.threads = )` sets it for every run).
 #' @export
 run_set <- function(set, ...) {
   set <- parameter_set(set)

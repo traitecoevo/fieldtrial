@@ -1,6 +1,6 @@
 Package: fieldtrial
 Title: Parameter Sets, Trait Trade-Offs and Environmental Drivers for the 'plant' Model
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: c(
     person("Daniel", "Falster", , "daniel.falster@unsw.edu.au", c("aut", "cre"),
            comment = c(ORCID = "0000-0002-9814-092X"))

@@ -2,7 +2,7 @@
 
 `fieldtrial` **sets up [`plant`](https://github.com/traitecoevo/plant) runs by bundling a site's environment with a species' trait trade-offs and parameter sets.** It is a downstream application of `plant`: it Imports `plant` (pinned in [`.plant-interface-version`](.plant-interface-version)), and `plant` never imports it.
 
-> **Status: scaffolding.** [`PLAN.md`](PLAN.md) is the single source of truth for scope, decisions and sequencing. Keep it current as pieces land, and retire what is done rather than letting it go stale.
+> **Status: early development, released by tag from `main`.** [`PLAN.md`](PLAN.md) is the single source of truth for scope, decisions and sequencing. Keep it current as pieces land, and retire what is done rather than letting it go stale.
 
 ## What lives here
 

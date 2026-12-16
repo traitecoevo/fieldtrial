@@ -39,7 +39,7 @@ A set is a YAML file in `inst/sets/`. `parameter_set()` reads it and builds the 
 mulga <- parameter_set("mulga_alice_springs")
 mulga
 #> <fieldtrial_set> mulga_alice_springs: TF24 at Alice Springs Mulga (AU-ASM)
-#>   built against TF24@v17; 5 trait(s), 3 direct par(s); drivers from worldclim
+#>   built against TF24@v19; 5 trait(s), 6 direct par(s); drivers from worldclim
 names(mulga)
 #> [1] "p"         "env"       "ctrl"      "events"    "tradeoffs" "met"       "meta"
 ```
@@ -59,7 +59,7 @@ mulga$meta$pars$hmat
 #> [1] 2.5
 #> 
 #> $source
-#> [1] "Preece-1971a (doi:10.1071/bt9710021), Methods: the flowering mulga studied were mostly between 2 and 3 m tall (chosen as a size convenient for counting flowers); a proxy for height at maturation, which has no direct measurement. AusTraits' mean plant height (4.7 m) was tried first: the stand reached it only in the 105th year, so it barely reproduced"
+#> [1] "Preece-1971a (doi:10.1071/bt9710021), Methods: the flowering mulga studied were mostly between 2 and 3 m tall (chosen as a size convenient for counting flowers); a proxy for height at maturation, which has no direct measurement. AusTraits' mean plant height (4.7 m) was tried first, under plant's default allometry: the stand reached it only in the 105th year, so it barely reproduced. Under the current values (Falster-2018 allometry, L_tip 2 mm) the tallest cohort reaches 4.67 m by year 105 and never 4.7 m"
 ```
 
 Some values are proxies, marked as such in their source: no stem vulnerability curve exists for any mulga taxon, so the mulga sets use the leaf water potential at stomatal closure for stem and root P50. The built strategy holds all three kinds of value: the traits (here `lma`, `rho`, `vcmax_25`), the parameters set directly (`root_P50`, `hmat`), and the parameters the trade-offs derive from the traits (here `stem_P50`, through a coefficient the set overrides):
@@ -93,14 +93,14 @@ The first set to load downloads WorldClim's 10 arc-minute grids, about 200 MB, i
 
 ``` r
 mulga$meta$plant_scientific_version
-#> [1] "TF24@v17"
+#> [1] "TF24@v19"
 plant::model_id("TF24")
-#> [1] "TF24@v17"
+#> [1] "TF24@v19"
 ```
 
 ## Running the sets
 
-`run_set()` hands the four inputs to `plant::run()`. Asking it to record the steps lets `plant::tidy()` turn the run into tables. Each run is a single patch of plant's default length, 105 years; on a laptop the alpine ash takes about a quarter of an hour, the Alice Springs mulga eight minutes and the Delta mulga under a minute. The function below keeps what this vignette plots from each run: the height of the tallest plant at each step, the set's height at maturation, and its offspring production.
+`run_set()` hands the four inputs to `plant::run()`. Asking it to record the steps lets `plant::tidy()` turn the run into tables. Each run is a single patch of plant's default length, 105 years; on a laptop each takes about a minute. The function below keeps what this vignette plots from each run: the height of the tallest plant at each step, the set's height at maturation, and its offspring production.
 
 
 ``` r
@@ -154,14 +154,14 @@ Offspring production: the seed produced over a lifetime per seed arriving, avera
 ``` r
 sapply(runs, `[[`, "offspring_production")
 #> alpine_ash_tumbarumba   mulga_alice_springs           mulga_delta 
-#>            1768.93988              47.09665             216.13888
+#>          1.604605e+03          2.719447e-07          4.158200e-04
 ```
 
 ## What the runs show
 
 
 
-Each stand grows quickly until its tallest plants reach their height at maturation, and then nearly stops. By 105 years the alpine ash stands at 25.7 m, against a height at maturation of 23.5 m, and the two mulga stands at 2.73 and 2.75 m, against 2.5 m. These are not the heights of the trees at these sites: the alpine ash canopy at Tumbarumba is about 40 m, and AusTraits' mean height for *Acacia aneura* is 4.7 m (both cited in the set files).
+Each stand grows quickly until its tallest plants reach their height at maturation, and then nearly stops. By 105 years the alpine ash stands at 29.1 m, against a height at maturation of 26.6 m, and the two mulga stands at 2.72 and 2.7 m, against 2.5 m. These are not the heights of the trees at these sites: the alpine ash canopy at Tumbarumba is about 40 m, and AusTraits' mean height for *Acacia aneura* is 4.7 m (both cited in the set files).
 
 The ceiling comes from how TF24 divides surplus production between growth and reproduction. The share going to reproduction rises with height `h` as `a_f1 / (1 + exp(a_f2 * (1 - h / hmat)))`, and none of the sets change plant's defaults for its two coefficients:
 
@@ -175,6 +175,6 @@ mulga$p$strategies[[1]]$pars[c("a_f1", "a_f2")]
 #> [1] 50
 ```
 
-With `a_f1 = 1` the share approaches all of the surplus, and with `a_f2 = 50` it gets there quickly: 99% of the surplus goes to reproduction once a plant is 1.092 times its height at maturation, which is 25.7 m for the alpine ash and 2.73 m for the mulga. Growth does not stop there, but it slows to a crawl: the stands keep creeping upwards, and the Delta mulga has passed that height by 105 years.
+With `a_f1 = 1` the share approaches all of the surplus, and with `a_f2 = 50` it gets there quickly: 99% of the surplus goes to reproduction once a plant is 1.092 times its height at maturation, which is 29.1 m for the alpine ash and 2.73 m for the mulga. Growth does not stop there, but it slows to a crawl: the stands keep creeping upwards.
 
 So in these sets `hmat` is close to the height the stand reaches, not only the height at which it starts to reproduce. That is why the alpine ash set's `hmat` was derived from a run without maturation (the height reached at 20 years, its juvenile period) rather than taken from the size at which saplings first flower, which would cap the forest at about 6 m. Letting trees keep growing after they mature would take an `a_f1` below 1, which leaves a share `1 - a_f1` of the surplus for growth at any height; a smaller `a_f2` only moves the point where growth fades further above `hmat`. A set can give either under `pars:`, with a source for the value.

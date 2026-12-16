@@ -21,7 +21,7 @@ plant runs "out of the box" on defaults that record a development history rather
 - **Decided: public repo.** Private field data (mulga_plots_data) is cited, never committed; only derived publishable series ship.
 - **Decided (2026-12-12): every set takes the height–leaf area allometry of Falster, Duursma & FitzJohn 2018 (Falster-2018): `a_l1 = 2.17`, `a_l2 = 0.5`, not plant's default (`5.44`, `0.306`, Falster et al. 2011).** Against BAAD the default makes plants under 0.5 m about 8 times too tall for their leaf area; the 2018 values are within about 20% at all sizes. Each set names them under `pars:` with that source; a new set does the same. **Alongside them every set sets `L_tip = 0.002` m**, not measured: plant refuses a run unless `L_tip` is shorter than the newborn's flow path `height_0 * eta_c`, and under this allometry that path is 4.00 mm (alpine ash), 9.56 mm (mulga) against plant's default `L_tip` of 0.02 m, so TF24 would not run from a seedling. 2 mm is the round value at most half the smallest path.
 - **Decided: fieldtrial joins the plant-family workspace and plant-meta** (clone, dependency map, AGENTS.md tables, label sync list, board auto-add).
-- Dependency direction is one way: `fieldtrial` Imports `plant` (pinned by sha via `Remotes: traitecoevo/plant@<sha>` and a `.plant-interface-version` file recording the same ref and the breaking changes absorbed, the regnans pattern; move both together). plant does not need fieldtrial for its tests; it may list it in Suggests for one optional integration test.
+- Dependency direction is one way: `fieldtrial` Imports `plant` (pinned by release tag via `Remotes: traitecoevo/plant@vX.Y.Z`, with an `Imports` floor at the same version, and a `.plant-interface-version` file recording the same ref and the breaking changes absorbed, the regnans pattern; move both together). plant does not need fieldtrial for its tests; it may list it in Suggests for one optional integration test.
 
 ## Inventory: what exists today
 
@@ -74,9 +74,9 @@ Blast radius: ~37 test files call `*_hyperpar` directly; ~50 call `trait_matrix`
 ### Package layout
 
 ```
-fieldtrial/                       R package, Imports plant (sha-pinned), terra, yaml; Suggests ncdf4, testthat
+fieldtrial/                       R package, Imports plant (pinned by release tag), terra, yaml; Suggests ncdf4, testthat
   PLAN.md                         this document, trimmed to open work
-  .plant-interface-version        plant sha + migrations applied (regnans pattern)
+  .plant-interface-version        plant release tag + migrations applied (regnans pattern)
   R/tradeoffs.R                   tradeoffs(model, coefficients) -> hyperpar closure; the contract plant expects
   R/tradeoffs-economic.R          shared lma/rho/omega forms used by FF16 and TF24
   R/tradeoffs-ff16.R              narea+latitude -> a_p1, a_p2 (solar-day integral + nls), with its own trapezium()

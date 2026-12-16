@@ -1,8 +1,8 @@
 # The plant ref this package was last built and checked against, and the plant
 # breaking changes it has absorbed. Same convention as regnans.
-migrated_on: 2026-12-15
-plant_version: 2.0.0.9002
-plant_ref: develop@b85beb26 (plant#930's squash commit, 2026-12-15; odelia 0.12.10 @v0.12.10, phylloptim 0.42.4 @2a1b7e95)
+migrated_on: 2026-12-16
+plant_version: 3.0.0
+plant_ref: v3.0.0 (plant's 3.0.0 release tag, 0bff102c, 2026-12-16; odelia 0.13.1 @v0.13.1, phylloptim 0.42.4 @v0.42.4)
 applied_breaking_changes:
   - tradeoffs-travel-with-parameters  # bare scm_base_parameters() attaches no trade-offs; *_hyperpar removed -> default_hyperpar(); sets attach theirs to p$hyperpar
   - model-classes-renamed  # plant#760 (#641): *_Strategy -> *_Model, including names built as paste0(model, "_Model")
@@ -14,6 +14,7 @@ applied_breaking_changes:
   - tf24-scientific-version-18  # plant#892 (#858's batch): the stem's gravitational head on by default (use_stem_gravity = 1, #863), soil layers held at saturation (#833), production's smoothing scaled per plant (#620), equal layers' depths as a running sum (#857), phylloptim 0.41/0.42's smooth layer conductance and dew-point floor. No set names use_stem_gravity or changes meaning; the sets record TF24@v18
   - patch-area-retired  # plant#886/#888 (#816): Parameters$patch_area is gone (a stochastic run's area is control(stochastic_patch_area)); a set's run: block no longer offers patch_area
   - tf24-scientific-version-19  # plant#930 (#923's batch): root_depth_shape_eta defaults to 1 (#924), Control's ode_tol_scale_soil to 3 (#926), odelia 0.12.10's coupling estimate for a substepped soil (#925), TF24w's bare column (#931). No set names either default or changes meaning; a set that names no eta or control takes both. The sets record TF24@v19
+  - tf24-soil-uptake-response  # plant#956 (#954): Control's ode_soil_uptake_response, default on, hands TF24's soil substeps the uptake's slopes. Every set's rain is a series, so each substeps its soil and its results move at tolerance level (attempts over 105 years, macOS: alpine ash 18,415 -> 7,921, Alice Springs mulga 8,647 -> 6,318, Delta mulga 4,529 -> 4,508; alpine ash's offspring +0.14%); TF24 stays at v19, so the sets still record TF24@v19. No set names the field, and fieldtrial differentiates no run (a stand gradient of a set's run needs ode_soil_uptake_response = FALSE)
 # Checked and not affected (no call sites): NodeSchedule -> Schedule (#752);
 # opt_psi_stem -> opt_psi_leaf and tidy_individual() (#746); TF24f's
 # use_ad_gradient/psi_fd_step (#745); TF24* stand reports and
@@ -52,3 +53,12 @@ applied_breaking_changes:
 # only: the extrinsic_drivers_* R methods apply_drivers() calls are unchanged);
 # the attempt-counting harness (#929, notes only); CI and test changes (#937,
 # #943, #945).
+# Since develop@b85beb26, also checked and not affected: the 26 names plant 3.0.0
+# no longer exports, model_registry() -> plant_registry() and Leaf unexported
+# (#953): no call site here, every plant:: name in R/, tests/, vignettes/ and
+# data-raw/ is an export of 3.0.0, and check_passthrough() reads
+# phylloptim::leaf_traits() rather than plant's Leaf; the stated support of a
+# crown solved at its mean light (#948) and pre-v19 soil-scale notes (#946),
+# documentation only; the real-use gate and GCC's fused multiply-add pragma
+# (#949: CI, tests and scripts, and a header that changes nothing under clang or
+# GCC on x86-64); the 3.0.0 release preparation (#955, #958).

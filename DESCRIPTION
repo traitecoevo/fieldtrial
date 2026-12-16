@@ -16,7 +16,7 @@ BugReports: https://github.com/traitecoevo/fieldtrial/issues
 Depends:
     R (>= 4.5.0)
 Imports:
-    plant,
+    plant (>= 3.0.0),
     stats,
     yaml
 Suggests:
@@ -28,7 +28,7 @@ Suggests:
     terra,
     ncdf4
 Remotes:
-    traitecoevo/plant@b85beb260010b9c64f6bd94b5735be17d6f11e6a
+    traitecoevo/plant@v3.0.0
 VignetteBuilder: knitr
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

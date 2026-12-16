@@ -19,7 +19,7 @@ The [Overstorey](https://traitecoevo.github.io/overstorey/) guides show `plant` 
 pak::pak(c("traitecoevo/fieldtrial", "geodata", "terra"))
 ```
 
-That installs the head of `main`. For the tagged release, which is the state other packages in the family pin, ask for it by name: `pak::pak("traitecoevo/fieldtrial@v0.1.0")`. Changes between releases are in [`NEWS.md`](NEWS.md).
+That installs the head of `main`. To install a tagged release, which is the state to pin when a result has to be reproduced, name it: `pak::pak(c("traitecoevo/fieldtrial@v0.1.0", "geodata", "terra"))`. Changes between releases are in [`NEWS.md`](NEWS.md).
 
 Either also installs `plant` at the release fieldtrial is pinned to (the `Remotes:` field of `DESCRIPTION`, recorded with the plant changes it has absorbed in [`.plant-interface-version`](.plant-interface-version)). `plant` compiles from source, so a C++ toolchain is needed. `geodata` and `terra` are optional dependencies, but every shipped parameter set reads WorldClim through them, so install them too unless you only want the trade-offs.
 

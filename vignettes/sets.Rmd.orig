@@ -115,9 +115,15 @@ sapply(runs, `[[`, "offspring_production")
 top <- tapply(tallest$height, tallest$set, max)
 mulga_sets <- c("mulga_alice_springs", "mulga_delta")
 f99 <- 1 + log(99) / 50
+matures_at <- sapply(names(hmat), function(name) {
+  with(tallest[tallest$set == name, ], min(time[height >= hmat[[name]]]))
+})
+offspring <- sapply(runs, `[[`, "offspring_production")
 ```
 
-Each stand grows quickly until its tallest plants reach their height at maturation, and then nearly stops. By 105 years the alpine ash stands at `r round(top[["alpine_ash_tumbarumba"]], 1)` m, against a height at maturation of `r round(hmat[["alpine_ash_tumbarumba"]], 1)` m, and the two mulga stands at `r paste(round(top[mulga_sets], 2), collapse = " and ")` m, against `r hmat[["mulga_alice_springs"]]` m. These are not the heights of the trees at these sites: the alpine ash canopy at Tumbarumba is about 40 m, and AusTraits' mean height for *Acacia aneura* is 4.7 m (both cited in the set files).
+Each stand grows quickly until its tallest plants reach their height at maturation, and then nearly stops. By 105 years the alpine ash stands at `r round(top[["alpine_ash_tumbarumba"]], 1)` m, against a height at maturation of `r round(hmat[["alpine_ash_tumbarumba"]], 1)` m, and the two mulga stands at `r paste(formatC(top[mulga_sets], digits = 2, format = "f"), collapse = " and ")` m, against `r hmat[["mulga_alice_springs"]]` m. These are not the heights of the trees at these sites: the alpine ash canopy at Tumbarumba is about 40 m, and AusTraits' mean height for *Acacia aneura* is 4.7 m (both cited in the set files).
+
+The mulga stands barely reproduce in these runs. Their tallest plants take `r paste(round(matures_at[mulga_sets]), collapse = " and ")` years to reach the height at maturation, against `r round(matures_at[["alpine_ash_tumbarumba"]])` for the alpine ash, and their offspring production is far below the one seed per seed arriving that a stand needs to replace itself, whereas the alpine ash returns about `r signif(offspring[["alpine_ash_tumbarumba"]], 2)`. As they stand, then, the mulga sets describe plants that grow and persist at these sites but not a population that sustains itself. That is an open problem with the sets, recorded in the package's `PLAN.md`, and not a finding about mulga.
 
 The ceiling comes from how TF24 divides surplus production between growth and reproduction. The share going to reproduction rises with height `h` as `a_f1 / (1 + exp(a_f2 * (1 - h / hmat)))`, and none of the sets change plant's defaults for its two coefficients:
 
